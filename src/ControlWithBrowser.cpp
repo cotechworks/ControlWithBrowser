@@ -21,6 +21,7 @@ void ControlWithBrowser::begin() {
     digitalWrite(LED_BUILTIN, 1 - digitalRead(LED_BUILTIN));
     delay(100);
   }
+  digitalWrite(LED_BUILTIN, HIGH);
 
   server.on("/", std::bind(&ControlWithBrowser::handleRoot, this));
   server.on("/redirect", std::bind(&ControlWithBrowser::handleRedirect, this));

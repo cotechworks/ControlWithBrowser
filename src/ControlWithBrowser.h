@@ -14,7 +14,7 @@ const String html_redirect =
     "Click <a href='/'>Here</a> to Root page."
     "</body>"
     "</html>";
-const String html_root =
+const String html_root_default =
     "<!DOCTYPE html><html>"
     "<head><style>body { font-size: 2vw;}</style></head>"
     "<body>"
@@ -35,6 +35,7 @@ public:
   void handleClient();
   WebServer server = WebServer(80);
   DNSServer dnsServer;
+  String html_root = html_root_default;
 
 private:
   const char *_ssid;
